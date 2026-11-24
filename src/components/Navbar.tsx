@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { booking } from "../data/agency";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 export const Navbar = ({
   currentPath,
@@ -9,11 +10,11 @@ export const Navbar = ({
 }) => {
   const [open, setOpen] = useState(false);
   const links = [
-    ["Platform", "/platform"],
-    ["For agencies", "/for-agencies"],
-    ["For brands", "/for-brands"],
+    ["AI SEO", "/ai-seo-uae"],
+    ["Digital marketing", "/digital-marketing-agency-uae"],
+    ["Website SEO", "/website-seo-uae"],
     ["Resources", "/articles"],
-    ["Pricing", "/pricing"],
+    ["Case studies", "/case-studies"],
   ];
   const navigate = (event: React.MouseEvent, path: string) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
@@ -43,12 +44,12 @@ export const Navbar = ({
               {name}
             </a>
           ))}
-          <a className="mobile-trial" href="https://prezlo.io/">
-            Try Prezlo <ArrowUpRight size={15} />
+          <a className="mobile-trial" href={booking}>
+            Book a meeting <ArrowUpRight size={15} />
           </a>
         </nav>
-        <a className="nav-cta" href="https://prezlo.io/">
-          Try Prezlo <ArrowUpRight size={15} />
+        <a className="nav-cta" href={booking}>
+          Book a meeting <ArrowUpRight size={15} />
         </a>
         <button
           className="menu-toggle"

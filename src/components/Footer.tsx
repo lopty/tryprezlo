@@ -47,7 +47,8 @@ export const Footer = ({
           </div>
           <div>
             <h3>Platform</h3>
-            {link("How it works", "/platform")}
+            {link("How Prezlo works", "/platform")}
+            {link("UAE agency case studies", "/case-studies")}
             {link("For agencies", "/for-agencies")}
             {link("For brands", "/for-brands")}
             {link("Pricing", "/pricing")}
@@ -63,7 +64,7 @@ export const Footer = ({
             {link("Contact", "/contact")}
           </div>
           <div>
-            <h3>Markets</h3>
+            <h3>Market guides</h3>
             {COUNTRIES.map((c) =>
               link(c.name, `/geo/${c.id}/real-estate-agency`),
             )}
@@ -79,7 +80,8 @@ export const Footer = ({
             global market.
           </span>
           <div>
-            <a href="https://prezlo.io/">Visit Prezlo</a>
+            <a href="https://prezlo.io/">Prezlo software</a>
+            <a href="https://us.prezlo.io/">US agency</a>
             <a href="mailto:support@prezlo.io">
               Get in touch <ArrowUpRight size={13} />
             </a>

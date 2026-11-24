@@ -1,3 +1,4 @@
+import { agencyPages } from "./data/agency";
 import { BLOG_POSTS } from "./data/blogData";
 import { CORE_PAGES } from "./data/corePages";
 import { COUNTRIES, INDUSTRIES, getGeoSegment } from "./data/geoData";
@@ -5,7 +6,7 @@ export const SITE_URL = "https://tryprezlo.com";
 export const SITE_DATE = "2026-10-20";
 export const SITE_IMAGE = SITE_URL + "/assets/social-preview.png";
 export const ALL_ROUTES = [
-  "/",
+  ...agencyPages.map(([url]) => url),
   ...CORE_PAGES.map((p) => p.path),
   "/articles",
   "/solutions",
@@ -48,7 +49,11 @@ export function getSeo(input: string): SeoMeta {
   let type = "WebPage";
   const breadcrumbs = [{ name: "Home", path: "/" }];
   const alternates: SeoMeta["alternates"] = [];
-  if (core) {
+  const agency = agencyPages.find(([url]) => url === path);
+  if (agency) {
+    [, label, title, description] = agency;
+    if (path === "/case-studies") type = "CollectionPage";
+  } else if (core) {
     title = core.title;
     description = core.description;
     label = core.label;
@@ -213,6 +218,7 @@ export function getSeo(input: string): SeoMeta {
         })),
       ).map((p, i) => ({ "@type": "ListItem", position: i + 1, ...p })),
     };
+  if (agency && path !== "/" && path !== "/case-studies") page.mainEntity = { "@type": "Service", name: label, description, areaServed: { "@type": "Country", name: "United Arab Emirates" }, provider: { "@id": SITE_URL + "/#organization" } };
   graph.push(page);
   return {
     path,
@@ -241,7 +247,7 @@ export const safeJson = (v: unknown) =>
 export function renderSeoHead(meta: SeoMeta, noindex = false) {
   const tag = (name: string, value: string, property = false) =>
     `<meta data-seo ${property ? "property" : "name"}="${name}" content="${escapeHtml(value)}">`;
-  return `<title data-seo>${escapeHtml(meta.title)}</title>\n${tag("description", meta.description)}\n${tag("robots", !meta.exists || noindex ? "noindex,follow" : "index,follow,max-image-preview:large")}\n<link data-seo rel="canonical" href="${escapeHtml(meta.canonical)}">\n${meta.alternates.map((a) => `<link data-seo rel="alternate" hreflang="${a.language}" href="${escapeHtml(a.href)}">`).join("\n")}\n${tag("og:title", meta.title, true)}\n${tag("og:description", meta.description, true)}\n${tag("og:type", meta.type, true)}\n${tag("og:url", meta.canonical, true)}\n${tag("og:site_name", "Try Prezlo", true)}\n${tag("og:locale", "en_US", true)}\n${tag("og:image", meta.image, true)}\n${tag("og:image:width", "1200", true)}\n${tag("og:image:height", "630", true)}\n${tag("og:image:alt", "Prezlo: understand your brand in AI search", true)}\n${tag("twitter:card", "summary_large_image")}\n${tag("twitter:title", meta.title)}\n${tag("twitter:description", meta.description)}\n${tag("twitter:image", meta.image)}\n<script data-seo type="application/ld+json">${safeJson(meta.schema)}</script>`;
+  return `<title data-seo>${escapeHtml(meta.title)}</title>\n${tag("description", meta.description)}\n${tag("robots", !meta.exists || noindex ? "noindex,follow" : "index,follow,max-image-preview:large")}\n<link data-seo rel="canonical" href="${escapeHtml(meta.canonical)}">\n${meta.alternates.map((a) => `<link data-seo rel="alternate" hreflang="${a.language}" href="${escapeHtml(a.href)}">`).join("\n")}\n${tag("og:title", meta.title, true)}\n${tag("og:description", meta.description, true)}\n${tag("og:type", meta.type, true)}\n${tag("og:url", meta.canonical, true)}\n${tag("og:site_name", "Try Prezlo", true)}\n${tag("og:locale", "en_AE", true)}\n${tag("og:image", meta.image, true)}\n${tag("og:image:width", "1200", true)}\n${tag("og:image:height", "630", true)}\n${tag("og:image:alt", "Prezlo: understand your brand in AI search", true)}\n${tag("twitter:card", "summary_large_image")}\n${tag("twitter:title", meta.title)}\n${tag("twitter:description", meta.description)}\n${tag("twitter:image", meta.image)}\n<script data-seo type="application/ld+json">${safeJson(meta.schema)}</script>`;
 }
 export function updateSeoHead(path: string) {
   const markup = renderSeoHead(

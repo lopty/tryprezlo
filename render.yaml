@@ -37,6 +37,30 @@ services:
         destination: /
       # Generated clean-route mappings: run npm run config:render after route changes.
       - type: redirect
+        source: /case-studies/
+        destination: /case-studies
+      - type: rewrite
+        source: /case-studies
+        destination: /case-studies/index.html
+      - type: redirect
+        source: /ai-seo-uae/
+        destination: /ai-seo-uae
+      - type: rewrite
+        source: /ai-seo-uae
+        destination: /ai-seo-uae/index.html
+      - type: redirect
+        source: /digital-marketing-agency-uae/
+        destination: /digital-marketing-agency-uae
+      - type: rewrite
+        source: /digital-marketing-agency-uae
+        destination: /digital-marketing-agency-uae/index.html
+      - type: redirect
+        source: /website-seo-uae/
+        destination: /website-seo-uae
+      - type: rewrite
+        source: /website-seo-uae
+        destination: /website-seo-uae/index.html
+      - type: redirect
         source: /platform/
         destination: /platform
       - type: rewrite

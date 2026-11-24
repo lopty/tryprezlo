@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import { MotionConfig } from "motion/react";
 import { Navbar } from "./components/Navbar";
 import { Footer } from "./components/Footer";
-import { LandingPage } from "./pages/LandingPage";
+import { AgencyPage } from "./pages/AgencyPage";
+import { agencyPages } from "./data/agency";
 import { ContentPage } from "./pages/ContentPage";
 import { BuyerPage } from "./pages/BuyerPage";
 import { ArticlesDirectoryPage } from "./pages/ArticlesDirectoryPage";
@@ -57,7 +58,7 @@ export default function App({ initialPath }: { initialPath?: string }) {
   const core = CORE_PAGES.find((p) => p.path === path);
   let view: React.ReactNode;
   if (!getSeo(path).exists) view = <NotFound onNavigate={navigate} />;
-  else if (path === "/") view = <LandingPage onNavigate={navigate} />;
+  else if (agencyPages.some(([url]) => url === path)) view = <AgencyPage path={path} />;
   else if (core) view = <ContentPage page={core} onNavigate={navigate} />;
   else if (path === "/articles")
     view = <ArticlesDirectoryPage onNavigate={navigate} />;
