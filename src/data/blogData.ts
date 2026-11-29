@@ -1,4 +1,5 @@
 import preserved from "./preservedArticles.json";
+import israCenceArticles from "./isra-cence-articles.json";
 export interface ArticleFaq {
   question: string;
   answer: string;
@@ -830,6 +831,7 @@ const neha = guide(
   ],
 );
 export const BLOG_POSTS: BlogPost[] = [
+  ...(israCenceArticles as BlogPost[]),
   ...(preserved as BlogPost[]),
   neha,
   ...guides,

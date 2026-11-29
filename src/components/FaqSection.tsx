@@ -1,4 +1,5 @@
 import React from "react";
+import {ArticleText} from "./ArticleText";
 export interface FaqItem {
   question: string;
   answer: string;
@@ -26,7 +27,7 @@ export function FaqSection({
               {f.question}
               <span aria-hidden="true">+</span>
             </summary>
-            <p>{f.answer}</p>
+            <p><ArticleText value={f.answer}/></p>
           </details>
         ))}
       </div>

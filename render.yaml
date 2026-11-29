@@ -127,6 +127,18 @@ services:
         source: /solutions
         destination: /solutions/index.html
       - type: redirect
+        source: /articles/build-a-signage-buyer-question-map-before-writing-more-pages/
+        destination: /articles/build-a-signage-buyer-question-map-before-writing-more-pages
+      - type: rewrite
+        source: /articles/build-a-signage-buyer-question-map-before-writing-more-pages
+        destination: /articles/build-a-signage-buyer-question-map-before-writing-more-pages/index.html
+      - type: redirect
+        source: /articles/an-ai-visibility-brief-for-consumer-and-merchant-apps/
+        destination: /articles/an-ai-visibility-brief-for-consumer-and-merchant-apps
+      - type: rewrite
+        source: /articles/an-ai-visibility-brief-for-consumer-and-merchant-apps
+        destination: /articles/an-ai-visibility-brief-for-consumer-and-merchant-apps/index.html
+      - type: redirect
         source: /articles/10-ai-seo-and-geo-experts-in-dubai-2026/
         destination: /articles/10-ai-seo-and-geo-experts-in-dubai-2026
       - type: rewrite

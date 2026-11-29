@@ -8,29 +8,7 @@ import {
   NotFound,
 } from "../components/Editorial";
 import { FaqSection } from "../components/FaqSection";
-function Text({ value }: { value: string }) {
-  return (
-    <>
-      {value
-        .split(
-          /(https?:\/\/[^\s)]+|(?<![\w/])(?:loptypascal|nehajakhar)\.com\/?)/g,
-        )
-        .map((v, i) =>
-          /^(https?:\/\/|(?:loptypascal|nehajakhar)\.com)/.test(v) ? (
-            <a
-              key={i}
-              href={v.startsWith("http") ? v : "https://" + v}
-              rel="noopener noreferrer"
-            >
-              {v}
-            </a>
-          ) : (
-            v
-          ),
-        )}
-    </>
-  );
-}
+import {ArticleText as Text} from '../components/ArticleText';
 export function ArticleDetailPage({
   slug,
   onNavigate,
